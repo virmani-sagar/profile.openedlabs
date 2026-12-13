@@ -1,0 +1,1452 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0756b5">
+
+<title>Organisational Profile | openEd Labs</title>
+<meta name="description" content="Explore openEd Labs capabilities in software engineering, artificial intelligence, professional learning, web development and technology collaboration.">
+
+<style>
+:root {
+    --blue: #0756b5;
+    --blue-dark: #06438d;
+    --blue-soft: #edf5ff;
+    --ink: #17243a;
+    --muted: #68778b;
+    --line: #e4eaf1;
+    --surface: #ffffff;
+    --background: #f7f9fc;
+    --orange: #f49a26;
+    --radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--background);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button { font: inherit; }
+
+.container {
+    width: min(1120px, 91%);
+    margin: auto;
+}
+
+section {
+    padding: 82px 0;
+    scroll-margin-top: 85px;
+}
+
+h1, h2, h3 {
+    line-height: 1.25;
+    letter-spacing: -.6px;
+}
+
+p { color: var(--muted); }
+
+/* Navigation */
+
+.navbar {
+    height: 76px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,.96);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(12px);
+}
+
+.nav-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 850;
+    color: var(--blue);
+    letter-spacing: -1.5px;
+    white-space: nowrap;
+}
+
+.logo .dot { color: var(--orange); }
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #506078;
+}
+
+.nav-links a:hover { color: var(--blue); }
+
+.nav-right {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn {
+    padding: 11px 17px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: .2s;
+}
+
+.btn-primary {
+    color: white;
+    background: var(--blue);
+}
+
+.btn-primary:hover { background: var(--blue-dark); }
+
+.btn-light {
+    color: var(--blue);
+    border-color: var(--line);
+    background: white;
+}
+
+.btn-light:hover {
+    border-color: var(--blue);
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: none;
+    color: var(--blue);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* Hero */
+
+.hero {
+    background: white;
+    padding: 100px 0 85px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border: 1px solid #e9f1fc;
+    border-radius: 50%;
+    right: -180px;
+    top: -220px;
+    box-shadow: 0 0 0 65px #f8fbff,
+                0 0 0 130px #fbfdff;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+}
+
+.eyebrow {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 23px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 7vw, 76px);
+    letter-spacing: -3.5px;
+    line-height: 1.08;
+    margin-bottom: 24px;
+}
+
+.hero h1 span { color: var(--blue); }
+
+.hero-description {
+    font-size: 17px;
+    max-width: 700px;
+    margin-bottom: 30px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-meta {
+    margin-top: 55px;
+    padding-top: 23px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    gap: 35px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    font-weight: 650;
+    color: #53647b;
+}
+
+/* Section headers */
+
+.section-label {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.section-heading {
+    font-size: clamp(29px, 4vw, 40px);
+    margin-bottom: 16px;
+}
+
+.section-description {
+    max-width: 740px;
+    font-size: 15px;
+}
+
+.section-header { margin-bottom: 38px; }
+
+/* Intro */
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1.25fr .75fr;
+    gap: 45px;
+    align-items: start;
+}
+
+.intro-copy p {
+    font-size: 15px;
+    margin-bottom: 16px;
+}
+
+.info-panel {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px;
+}
+
+.info-panel h3 {
+    color: var(--blue);
+    font-size: 18px;
+    margin-bottom: 7px;
+}
+
+.info-panel p {
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.info-panel p:last-child { margin: 0; }
+
+/* Brand strip */
+
+.brand-strip {
+    background: var(--blue);
+    color: white;
+    padding: 28px 0;
+}
+
+.brand-strip-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.brand-strip strong {
+    font-size: 19px;
+    letter-spacing: -.3px;
+}
+
+.brand-strip span {
+    color: #d7eaff;
+    font-size: 13px;
+}
+
+/* Services */
+
+.services { background: white; }
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.service-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px;
+    transition: .2s;
+}
+
+.service-card:hover {
+    border-color: #a6c8ef;
+    transform: translateY(-3px);
+}
+
+.service-icon {
+    width: 43px;
+    height: 43px;
+    background: var(--blue-soft);
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    color: var(--blue);
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 17px;
+}
+
+.service-card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.service-tag {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 750;
+}
+
+/* AI focus */
+
+.ai-section {
+    background: #f0f6ff;
+}
+
+.ai-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.ai-panel {
+    background: #fff;
+    border: 1px solid #dfeaf7;
+    border-radius: var(--radius);
+    padding: 32px;
+}
+
+.ai-panel h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.check-list {
+    list-style: none;
+}
+
+.check-list li {
+    position: relative;
+    padding: 9px 0 9px 25px;
+    font-size: 14px;
+    color: #53647b;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.check-list li:last-child { border: 0; }
+
+.check-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--blue);
+    font-weight: 800;
+}
+
+.ai-copy p {
+    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+/* Training */
+
+.training-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.training-card {
+    background: white;
+    border: 1px solid var(--line);
+    padding: 23px;
+    border-radius: var(--radius);
+}
+
+.training-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.training-card p {
+    font-size: 13px;
+}
+
+/* Approach */
+
+.approach { background: white; }
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.step {
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+}
+
+.step-no {
+    font-size: 27px;
+    color: #a5c6ed;
+    font-weight: 850;
+    margin-bottom: 13px;
+}
+
+.step h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.step p { font-size: 13px; }
+
+/* Why us */
+
+.why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.why-copy p {
+    font-size: 15px;
+    margin-bottom: 14px;
+}
+
+.why-points {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.why-point {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.why-point span {
+    color: var(--blue);
+    margin-right: 7px;
+}
+
+/* Workflow terminal */
+
+.workflow {
+    background: #11243b;
+    color: white;
+    padding: 55px 0;
+}
+
+.workflow-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.workflow h2 {
+    font-size: 31px;
+    margin-bottom: 12px;
+}
+
+.workflow-copy p { color: #b7c7da; font-size: 14px; }
+
+.terminal {
+    background: #0b192a;
+    border: 1px solid #29415d;
+    border-radius: 11px;
+    padding: 25px;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.terminal-top {
+    display: flex;
+    gap: 7px;
+    margin-bottom: 24px;
+}
+
+.terminal-top span {
+    height: 9px;
+    width: 9px;
+    border-radius: 50%;
+    background: #71859b;
+}
+
+.command { color: #83b9ff; margin-bottom: 8px; }
+.success { color: #9bd7ad; margin: 0 0 18px 12px; }
+.status { color: #b8c7d8; margin-top: 20px; }
+
+/* Collaboration */
+
+.collaboration {
+    background: var(--blue);
+    color: white;
+}
+
+.collaboration .section-label { color: #d4e7ff; }
+
+.collaboration .section-description { color: #e2efff; }
+
+.collab-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+    margin-top: 30px;
+}
+
+.collab-item {
+    padding: 19px;
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+/* Leadership */
+
+.leadership-card {
+    max-width: 850px;
+    padding: 32px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.leadership-card h3 {
+    color: var(--blue);
+    font-size: 21px;
+    margin-bottom: 14px;
+}
+
+.leadership-card p {
+    font-size: 14px;
+    margin-bottom: 13px;
+}
+
+.leadership-card p:last-child { margin: 0; }
+
+/* Contact */
+
+.contact {
+    background: #edf4fc;
+}
+
+.contact-card {
+    background: white;
+    padding: 38px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+}
+
+.contact-card h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.contact-card p { font-size: 14px; }
+
+.contact-details {
+    display: grid;
+    gap: 16px;
+}
+
+.contact-details strong {
+    display: block;
+    color: var(--blue);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.contact-details a,
+.contact-details div {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.contact-details a:hover { color: var(--blue); }
+
+/* Footer */
+
+footer {
+    background: #10243b;
+    color: white;
+    padding: 30px 0;
+}
+
+.footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+footer .logo { color: white; }
+
+footer p {
+    font-size: 12px;
+    color: #b7c7da;
+}
+
+.footer-links {
+    display: flex;
+    gap: 17px;
+    font-size: 12px;
+    color: #d4dfeb;
+}
+
+/* Responsive */
+
+@media(max-width: 900px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        padding: 22px 5%;
+        background: white;
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links.active { display: flex; }
+    .menu-toggle { display: block; }
+    .nav-right .btn { display: none; }
+
+    .service-grid { grid-template-columns: repeat(2, 1fr); }
+    .intro-grid, .ai-layout, .why-grid, .workflow-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    section { padding: 60px 0; }
+    .hero { padding: 75px 0 60px; }
+    .hero h1 { letter-spacing: -2px; }
+    .hero-meta { gap: 15px; }
+    .service-grid, .training-grid, .steps,
+    .collab-grid, .contact-card {
+        grid-template-columns: 1fr;
+    }
+    .why-points { grid-template-columns: 1fr 1fr; }
+    .contact-card { padding: 25px; }
+    .brand-strip-inner { align-items: flex-start; flex-direction: column; }
+    .footer-inner { align-items: flex-start; flex-direction: column; }
+}
+
+/* PDF */
+
+@media print {
+    @page { size: A4; margin: 12mm; }
+
+    body {
+        background: white;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+        font-size: 11px;
+    }
+
+    .navbar, .no-print, .menu-toggle { display: none !important; }
+
+    section { padding: 32px 0; }
+
+    .hero { padding: 45px 0; }
+    .hero h1 { font-size: 43px; }
+
+    .service-card, .training-card, .step,
+    .info-panel, .leadership-card {
+        break-inside: avoid;
+    }
+
+    .service-card:hover { transform: none; }
+    a { text-decoration: none; }
+
+    footer, .workflow, .collaboration, .brand-strip {
+        break-inside: avoid;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container nav-inner">
+
+        <a href="#home" class="logo">
+            openEd Labs<span class="dot">.</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#ai">AI & Training</a>
+            <a href="#approach">Approach</a>
+            <a href="#collaboration">Collaborate</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-right">
+            <button class="btn btn-light no-print" onclick="window.print()">
+                Download Profile
+            </button>
+            <a href="#contact" class="btn btn-primary no-print">
+                Get in Touch
+            </a>
+        </div>
+
+        <button class="menu-toggle no-print"
+                onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
+    </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+
+            <div class="eyebrow">Software • AI • Learning</div>
+
+            <h1>
+                Build.<br>
+                Learn.<br>
+                <span>Innovate.</span>
+            </h1>
+
+            <p class="hero-description">
+                openEd Labs brings together software engineering,
+                artificial intelligence, digital solutions, and
+                professional learning to help individuals and
+                organizations build practical technology capabilities.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#services" class="btn btn-primary">
+                    Explore Our Capabilities →
+                </a>
+                <a href="#contact" class="btn btn-light">
+                    Discuss Collaboration
+                </a>
+            </div>
+
+            <div class="hero-meta">
+                <span>Software & AI Solutions</span>
+                <span>Professional Training</span>
+                <span>Web & Digital Development</span>
+                <span>Technology Support</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BRAND STRIP -->
+
+<div class="brand-strip">
+    <div class="container brand-strip-inner">
+        <strong>Learn • Build • Deploy • Innovate</strong>
+        <span>Practical technology for real-world needs.</span>
+    </div>
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+    <div class="container">
+
+        <div class="intro-grid">
+
+            <div class="intro-copy">
+                <div class="section-label">About openEd Labs</div>
+
+                <h2 class="section-heading">
+                    Practical Technology. Continuous Learning.
+                </h2>
+
+                <p>
+                    openEd Labs is a technology-focused initiative
+                    working across software development, artificial
+                    intelligence, web technologies, customer operations
+                    and professional training.
+                </p>
+
+                <p>
+                    Our approach combines practical engineering,
+                    modern technology, continuous learning and
+                    collaboration to help turn ideas and requirements
+                    into useful solutions.
+                </p>
+
+                <p>
+                    We work with individuals, institutions,
+                    organisations and professionals seeking to
+                    develop technical capabilities, improve workflows
+                    and adopt emerging technologies.
+                </p>
+            </div>
+
+            <div class="info-panel">
+                <h3>Our Mission</h3>
+                <p>
+                    To make technology practical and accessible through
+                    engineering, learning and collaborative problem-solving.
+                </p>
+
+                <h3>Our Vision</h3>
+                <p>
+                    To contribute to a technology ecosystem where
+                    individuals and organisations can continuously
+                    learn, build and innovate.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+    <div class="container">
+
+        <div class="section-header">
+            <div class="section-label">What We Support</div>
+            <h2 class="section-heading">
+                Technology Services for Modern Needs
+            </h2>
+            <p class="section-description">
+                Explore our development, AI, training, web, operations
+                and technology support capabilities.
+            </p>
+        </div>
+
+        <div class="service-grid">
+
+            <article class="service-card">
+                <div class="service-icon">✦</div>
+                <h3>AI-Led Software Development</h3>
+                <p>
+                    AI-assisted engineering, intelligent applications,
+                    automation, testing and modern development workflows.
+                </p>
+                <span class="service-tag">AI • Engineering • Automation</span>
+            </article>
+
+            <article class="service-card">
+                <div class="service-icon">◉</div>
+                <h3>Customer Operations</h3>
+                <p>
+                    Technology-enabled support for workflows,
+                    documentation, process improvement and
+                    operational efficiency.
+                </p>
+                <span class="service-tag">Operations • Workflows</span>
+            </article>
+
+            <article class="service-card">
+                <div class="service-icon">◆</div>
+                <h3>Training</h3>
+                <p>
+                    Practical learning programmes covering programming,
+                    software development, artificial intelligence
+                    and modern technology skills.
+                </p>
+                <span class="service-tag">Learning • Upskilling</span>
+            </article>
+
+            <article class="service-card">
+                <div class="service-icon">◇</div>
+                <h3>Web Development</h3>
+                <p>
+                    Responsive websites and web applications designed
+                    around content, business requirements, workflows
+                    and digital goals.
+                </p>
+                <span class="service-tag">Web • Digital Solutions</span>
+            </article>
+
+            <article class="service-card">
+                <div class="service-icon">⚙</div>
+                <h3>DevOps Services</h3>
+                <p>
+                    Cloud infrastructure, CI/CD automation,
+                    deployment workflows, monitoring, security
+                    and operational engineering.
+                </p>
+                <span class="service-tag">Infrastructure • Deployment</span>
+            </article>
+
+            <article class="service-card">
+                <div class="service-icon">✓</div>
+                <h3>Quality Assurance & Software Testing</h3>
+                <p>
+                    Manual and automated testing focused on
+                    functionality, regression, APIs, performance,
+                    integration and software quality.
+                </p>
+                <span class="service-tag">QA • Testing • Quality</span>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- AI & TRAINING -->
+
+<section class="ai-section" id="ai">
+    <div class="container">
+
+        <div class="ai-layout">
+
+            <div class="ai-copy">
+                <div class="section-label">Artificial Intelligence</div>
+
+                <h2 class="section-heading">
+                    AI Education & Professional Enablement
+                </h2>
+
+                <p>
+                    We recognise the growing importance of Artificial
+                    Intelligence across education, business and
+                    professional environments.
+                </p>
+
+                <p>
+                    Our training focus is on helping participants
+                    understand AI concepts, explore practical tools
+                    and develop the confidence to apply AI in
+                    real-world scenarios.
+                </p>
+
+                <p>
+                    We welcome opportunities to collaborate with
+                    educational institutions, training providers
+                    and organisations on AI awareness, workshops
+                    and structured learning programmes.
+                </p>
+            </div>
+
+            <div class="ai-panel">
+                <h3>AI Specialisation Areas</h3>
+
+                <ul class="check-list">
+                    <li>Generative AI and Large Language Models</li>
+                    <li>Prompt Engineering and AI Productivity</li>
+                    <li>AI Applications in Education</li>
+                    <li>AI APIs and Model Integration</li>
+                    <li>AI-assisted Software Development</li>
+                    <li>Intelligent Automation and Workflows</li>
+                    <li>Practical AI Demonstrations and Projects</li>
+                    <li>AI Literacy for Educators and Trainers</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- TRAINING -->
+
+<section id="training">
+    <div class="container">
+
+        <div class="section-header">
+            <div class="section-label">Learning & Development</div>
+            <h2 class="section-heading">
+                Training & Engagement Models
+            </h2>
+            <p class="section-description">
+                Flexible engagement formats designed around
+                organisational requirements and participant
+                learning objectives.
+            </p>
+        </div>
+
+        <div class="training-grid">
+
+            <div class="training-card">
+                <h3>AI Workshops</h3>
+                <p>
+                    Introductory and advanced sessions on AI
+                    concepts, applications, tools and demonstrations.
+                </p>
+            </div>
+
+            <div class="training-card">
+                <h3>Faculty Development</h3>
+                <p>
+                    AI awareness, digital teaching tools and
+                    practical applications for educators.
+                </p>
+            </div>
+
+            <div class="training-card">
+                <h3>Train-the-Trainer</h3>
+                <p>
+                    Technical enablement for trainers and educators
+                    working with emerging technologies.
+                </p>
+            </div>
+
+            <div class="training-card">
+                <h3>Structured Learning</h3>
+                <p>
+                    Multi-session programmes with progressive
+                    modules, practical activities and assignments.
+                </p>
+            </div>
+
+            <div class="training-card">
+                <h3>Hands-on Labs</h3>
+                <p>
+                    Guided exercises, technical demonstrations
+                    and application-oriented projects.
+                </p>
+            </div>
+
+            <div class="training-card">
+                <h3>Institutional Programmes</h3>
+                <p>
+                    Customised technology training for schools,
+                    colleges and other organisations.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- APPROACH -->
+
+<section class="approach" id="approach">
+    <div class="container">
+
+        <div class="section-header">
+            <div class="section-label">Our Approach</div>
+            <h2 class="section-heading">
+                From Requirement to Practical Solution
+            </h2>
+            <p class="section-description">
+                We focus on understanding the requirement first,
+                then selecting appropriate technology and developing
+                a solution that can be used and maintained.
+            </p>
+        </div>
+
+        <div class="steps">
+
+            <div class="step">
+                <div class="step-no">01</div>
+                <h3>Understand</h3>
+                <p>
+                    Understand the requirement, users,
+                    challenges, goals and constraints.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-no">02</div>
+                <h3>Plan</h3>
+                <p>
+                    Define the appropriate technology,
+                    workflow, architecture and delivery approach.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-no">03</div>
+                <h3>Build</h3>
+                <p>
+                    Develop, test, document and refine
+                    the solution iteratively.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-no">04</div>
+                <h3>Improve</h3>
+                <p>
+                    Continue improving the solution,
+                    workflow, performance and capabilities.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- WHY OPENED -->
+
+<section id="why">
+    <div class="container">
+
+        <div class="why-grid">
+
+            <div class="why-copy">
+                <div class="section-label">Why openEd Labs</div>
+                <h2 class="section-heading">
+                    Technology with a Learning Mindset.
+                </h2>
+
+                <p>
+                    We believe technology should be practical,
+                    understandable and continuously improved.
+                </p>
+
+                <p>
+                    Our work combines software engineering with
+                    learning and experimentation across modern
+                    technologies.
+                </p>
+            </div>
+
+            <div class="why-points">
+                <div class="why-point"><span>✓</span> Practical Engineering</div>
+                <div class="why-point"><span>✓</span> AI-aware Development</div>
+                <div class="why-point"><span>✓</span> Flexible Collaboration</div>
+                <div class="why-point"><span>✓</span> Modern Technology</div>
+                <div class="why-point"><span>✓</span> Continuous Learning</div>
+                <div class="why-point"><span>✓</span> Clear Documentation</div>
+                <div class="why-point"><span>✓</span> Scalable Solutions</div>
+                <div class="why-point"><span>✓</span> Long-term Improvement</div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- WORKFLOW -->
+
+<section class="workflow">
+    <div class="container">
+
+        <div class="workflow-grid">
+
+            <div class="workflow-copy">
+                <div class="section-label" style="color:#a9d0ff">
+                    How We Work
+                </div>
+
+                <h2>Ideas into Working Solutions.</h2>
+
+                <p>
+                    A practical approach to understanding requirements,
+                    designing solutions, building technology and
+                    continuously improving outcomes.
+                </p>
+            </div>
+
+            <div class="terminal">
+
+                <div class="terminal-top">
+                    <span></span><span></span><span></span>
+                </div>
+
+                <div class="command">$ understand --requirement</div>
+                <div class="success">✓ Requirement understood</div>
+
+                <div class="command">$ design --solution</div>
+                <div class="success">✓ Solution designed</div>
+
+                <div class="command">$ build --technology</div>
+                <div class="success">✓ Solution developed</div>
+
+                <div class="command">$ improve --continuously</div>
+                <div class="success">✓ Improvement in progress</div>
+
+                <div class="status">
+                    # status: learning + building
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- COLLABORATION -->
+
+<section class="collaboration" id="collaboration">
+    <div class="container">
+
+        <div class="section-label">Partnerships & Collaboration</div>
+
+        <h2 class="section-heading">
+            Let's Explore What We Can Build Together.
+        </h2>
+
+        <p class="section-description">
+            We welcome collaboration with educational institutions,
+            training organisations, technology professionals and
+            businesses looking for practical technical expertise.
+        </p>
+
+        <div class="collab-grid">
+
+            <div class="collab-item">
+                AI Workshops for Educators and Trainers
+            </div>
+
+            <div class="collab-item">
+                Generative AI Awareness and Enablement
+            </div>
+
+            <div class="collab-item">
+                Faculty Development and Capacity Building
+            </div>
+
+            <div class="collab-item">
+                AI-focused Train-the-Trainer Initiatives
+            </div>
+
+            <div class="collab-item">
+                Institutional Technology Training
+            </div>
+
+            <div class="collab-item">
+                Joint Learning and Certification Programmes
+            </div>
+
+            <div class="collab-item">
+                Software and Technology Projects
+            </div>
+
+            <div class="collab-item">
+                Flexible Technical Collaboration
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- LEADERSHIP -->
+
+<section id="leadership">
+    <div class="container">
+
+        <div class="section-header">
+            <div class="section-label">Leadership & Expertise</div>
+            <h2 class="section-heading">
+                Founder-led Technical Initiative
+            </h2>
+        </div>
+
+        <div class="leadership-card">
+
+            <h3>Software Engineering & Technical Training</h3>
+
+            <p>
+                openEd Labs is a founder-led technology initiative
+                backed by experience spanning software engineering,
+                technical training, programming, data analytics,
+                automation and technology-focused learning.
+            </p>
+
+            <p>
+                Its approach combines engineering knowledge with
+                practical teaching methodologies to make complex
+                technical concepts accessible to learners,
+                educators and professionals.
+            </p>
+
+            <p>
+                The initiative focuses on practical implementation,
+                structured knowledge sharing and the adoption of
+                emerging technologies.
+            </p>
+
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+    <div class="container">
+
+        <div class="contact-card">
+
+            <div>
+                <div class="section-label">Connect With Us</div>
+
+                <h2>
+                    Have a Technology Requirement?
+                </h2>
+
+                <p>
+                    Tell us what you are trying to build, improve,
+                    automate, learn or solve. We can discuss the
+                    requirement and explore how openEd Labs can help.
+                </p>
+
+                <div style="margin-top:23px;display:flex;gap:10px;flex-wrap:wrap">
+                    <a class="btn btn-primary"
+                       href="mailto:openedlabs@gmail.com?subject=Collaboration%20Enquiry%20-%20openEd%20Labs">
+                        Email Us
+                    </a>
+
+                    <a class="btn btn-light"
+                       href="https://wa.me/919625188625" target="_blank">
+                        WhatsApp Us
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-details">
+
+                <div>
+                    <strong>Organisation</strong>
+                    openEd Labs
+                </div>
+
+                <div>
+                    <strong>Website</strong>
+                    <a href="https://openedlabs.eduspace.work" target="_blank">
+                        https://openedlabs.eduspace.work
+                    </a>
+                </div>
+
+                <div>
+                    <strong>Email</strong>
+                    <a href="mailto:openedlabs@gmail.com">
+                        openedlabs@gmail.com
+                    </a>
+                </div>
+
+                <div>
+                    <strong>WhatsApp / Contact</strong>
+                    <a href="https://wa.me/919625188625" target="_blank">
+                        +91 9625188625
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container footer-inner">
+
+        <div>
+            <a href="#home" class="logo">
+                openEd Labs<span class="dot">.</span>
+            </a>
+            <p style="margin-top:7px">
+                Build. Learn. Innovate.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#collaboration">Collaboration</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <p>
+            © <span id="year"></span> openEd Labs. All rights reserved.
+        </p>
+
+    </div>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("active");
+    });
+});
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
+
